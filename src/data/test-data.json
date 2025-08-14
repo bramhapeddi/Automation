@@ -1,0 +1,259 @@
+{
+  "users": [
+    {
+      "username": "testuser",
+      "password": "TestPass123!",
+      "email": "test@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "role": "user",
+      "isActive": true
+    },
+    {
+      "username": "adminuser",
+      "password": "AdminPass123!",
+      "email": "admin@example.com",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "role": "admin",
+      "isActive": true
+    },
+    {
+      "username": "lockeduser",
+      "password": "LockedPass123!",
+      "email": "locked@example.com",
+      "firstName": "Bob",
+      "lastName": "Johnson",
+      "role": "user",
+      "isActive": false
+    },
+    {
+      "username": "expireduser",
+      "password": "OldPass123!",
+      "email": "expired@example.com",
+      "firstName": "Alice",
+      "lastName": "Brown",
+      "role": "user",
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "name": "Laptop Pro",
+      "price": 1299.99,
+      "description": "High-performance laptop for professionals",
+      "category": "Electronics",
+      "sku": "LAP-001",
+      "stockQuantity": 50
+    },
+    {
+      "name": "Wireless Mouse",
+      "price": 29.99,
+      "description": "Ergonomic wireless mouse",
+      "category": "Electronics",
+      "sku": "MOU-001",
+      "stockQuantity": 100
+    },
+    {
+      "name": "Programming Book",
+      "price": 49.99,
+      "description": "Complete guide to TypeScript",
+      "category": "Books",
+      "sku": "BOK-001",
+      "stockQuantity": 25
+    },
+    {
+      "name": "Coffee Mug",
+      "price": 12.99,
+      "description": "Ceramic coffee mug",
+      "category": "Home",
+      "sku": "MUG-001",
+      "stockQuantity": 200
+    }
+  ],
+  "orders": [
+    {
+      "userId": 1,
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "unitPrice": 1299.99
+        },
+        {
+          "productId": 2,
+          "quantity": 2,
+          "unitPrice": 29.99
+        }
+      ],
+      "totalAmount": 1359.97,
+      "status": "PENDING",
+      "shippingAddress": {
+        "street": "123 Main St",
+        "city": "New York",
+        "state": "NY",
+        "zipCode": "10001",
+        "country": "USA"
+      }
+    },
+    {
+      "userId": 2,
+      "items": [
+        {
+          "productId": 3,
+          "quantity": 1,
+          "unitPrice": 49.99
+        }
+      ],
+      "totalAmount": 49.99,
+      "status": "SHIPPED",
+      "shippingAddress": {
+        "street": "456 Oak Ave",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zipCode": "90210",
+        "country": "USA"
+      }
+    }
+  ],
+  "testScenarios": {
+    "login": {
+      "validCredentials": {
+        "username": "testuser",
+        "password": "TestPass123!"
+      },
+      "invalidCredentials": {
+        "username": "invaliduser",
+        "password": "wrongpassword"
+      },
+      "emptyCredentials": {
+        "username": "",
+        "password": ""
+      },
+      "sqlInjection": {
+        "username": "' OR '1'='1",
+        "password": "password123"
+      },
+      "xss": {
+        "username": "<script>alert('XSS')</script>",
+        "password": "password123"
+      }
+    },
+    "registration": {
+      "validUser": {
+        "username": "newuser",
+        "email": "newuser@example.com",
+        "password": "NewPass123!",
+        "confirmPassword": "NewPass123!",
+        "firstName": "New",
+        "lastName": "User"
+      },
+      "invalidEmail": {
+        "username": "invalidemail",
+        "email": "invalid-email",
+        "password": "ValidPass123!",
+        "confirmPassword": "ValidPass123!"
+      },
+      "passwordMismatch": {
+        "username": "mismatchuser",
+        "email": "mismatch@example.com",
+        "password": "ValidPass123!",
+        "confirmPassword": "DifferentPass123!"
+      }
+    },
+    "search": {
+      "validSearch": {
+        "query": "laptop",
+        "expectedResults": 1
+      },
+      "emptySearch": {
+        "query": "",
+        "expectedResults": 0
+      },
+      "specialCharacters": {
+        "query": "laptop & mouse",
+        "expectedResults": 2
+      }
+    },
+    "performance": {
+      "thresholds": {
+        "pageLoadTime": 3000,
+        "apiResponseTime": 1000,
+        "lcp": 2500,
+        "fid": 100,
+        "cls": 0.1
+      }
+    },
+    "security": {
+      "sqlInjectionPayloads": [
+        "' OR '1'='1",
+        "'; DROP TABLE users; --",
+        "' UNION SELECT * FROM users --"
+      ],
+      "xssPayloads": [
+        "<script>alert('XSS')</script>",
+        "javascript:alert('XSS')",
+        "<img src=x onerror=alert('XSS')>"
+      ]
+    }
+  },
+  "apiEndpoints": {
+    "users": {
+      "base": "/api/users",
+      "create": "/api/users",
+      "getAll": "/api/users",
+      "getById": "/api/users/{id}",
+      "update": "/api/users/{id}",
+      "delete": "/api/users/{id}"
+    },
+    "auth": {
+      "login": "/api/auth/login",
+      "logout": "/api/auth/logout",
+      "register": "/api/auth/register",
+      "refresh": "/api/auth/refresh"
+    },
+    "products": {
+      "base": "/api/products",
+      "search": "/api/products/search",
+      "byCategory": "/api/products/category/{id}"
+    },
+    "orders": {
+      "base": "/api/orders",
+      "create": "/api/orders",
+      "getUserOrders": "/api/orders/user/{userId}"
+    }
+  },
+  "database": {
+    "tables": {
+      "users": {
+        "name": "USERS",
+        "columns": ["ID", "USERNAME", "EMAIL", "PASSWORD_HASH", "FIRST_NAME", "LAST_NAME", "ROLE", "IS_ACTIVE", "CREATED_AT", "UPDATED_AT"]
+      },
+      "products": {
+        "name": "PRODUCTS",
+        "columns": ["ID", "NAME", "DESCRIPTION", "PRICE", "CATEGORY", "SKU", "STOCK_QUANTITY", "CREATED_AT", "UPDATED_AT"]
+      },
+      "orders": {
+        "name": "ORDERS",
+        "columns": ["ID", "USER_ID", "TOTAL_AMOUNT", "STATUS", "CREATED_AT", "UPDATED_AT"]
+      }
+    },
+    "testData": {
+      "userCount": 4,
+      "productCount": 4,
+      "orderCount": 2
+    }
+  },
+  "excel": {
+    "sheets": {
+      "testData": "TestData",
+      "expectedResults": "ExpectedResults",
+      "testCases": "TestCases"
+    },
+    "columns": {
+      "testData": ["ID", "Username", "Email", "Password", "ExpectedResult"],
+      "expectedResults": ["TestID", "ExpectedStatus", "ExpectedMessage"],
+      "testCases": ["ID", "Name", "Description", "Priority", "Tags"]
+    }
+  }
+}
